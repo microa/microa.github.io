@@ -17,7 +17,9 @@ redirect_from:
 
 <span class='anchor' id='about-me'></span>
 
-{% include ai-introductions.html %}
+**Hi, I'm Binhua Huang.** I'm an AI researcher at University College Dublin, working on **efficient visual intelligence**.
+
+My research focuses on video understanding, vision-language models, and open-vocabulary detection, with an emphasis on reducing computation through compressed-domain motion and model compression. My earlier work explored tactile sensing, robotics, and embedded systems.
 
 # 🔥 News {#news}
 - *2026.10*: &nbsp;📝 MoCLIP has been accepted at The Visual Computer! [[paper]](https://link.springer.com/article/10.1007/s00371-026-04794-3) [[code]](https://github.com/microa/MoCLIP)
