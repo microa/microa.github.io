@@ -11,10 +11,18 @@
   const bookStatus = document.getElementById("guestbook-status");
   const list = document.getElementById("guestbook-messages");
   const more = document.getElementById("guestbook-more");
+  const quickStatus = document.getElementById("guestbook-reaction-status");
+  const quickButtons = [...book.querySelectorAll("[data-guestbook-reaction]")];
+  const reactionLabels = new Map(quickButtons.map(button => [button.dataset.guestbookReaction, button.title]));
+  const reactionGroups = new WeakMap();
   const counters = new Map();
   let token = "", widget = null, nextBefore = null, posting = false;
   const fmt = new Intl.NumberFormat();
-  const updatePost = () => { post.disabled = !api || !token || posting; };
+  const updatePost = () => {
+    const disabled = !api || !token || posting;
+    post.disabled = disabled;
+    for (const button of quickButtons) button.disabled = disabled;
+  };
   const request = async (path, method = "GET", data) => {
     const response = await fetch(api + path, {
       method, cache: "no-store",
@@ -74,7 +82,43 @@
       }
     } catch { status.textContent = "Like counts are temporarily unavailable."; }
   }
+  function appendReaction(emoji) {
+    let row = list.lastElementChild;
+    if (!row || !reactionGroups.has(row)) {
+      row = document.createElement("div");
+      row.className = "guestbook-reaction-row";
+      row.setAttribute("role", "group");
+      row.setAttribute("aria-label", "Visitor emoji reactions");
+      reactionGroups.set(row, new Map());
+      list.append(row);
+    }
+    const group = reactionGroups.get(row);
+    let reaction = group.get(emoji);
+    if (!reaction) {
+      const chip = document.createElement("span");
+      chip.className = "guestbook-reaction-chip";
+      chip.setAttribute("role", "img");
+      const icon = document.createElement("span");
+      icon.textContent = emoji;
+      icon.setAttribute("aria-hidden", "true");
+      const count = document.createElement("span");
+      count.className = "guestbook-reaction-count";
+      count.setAttribute("aria-hidden", "true");
+      chip.append(icon, count);
+      row.append(chip);
+      reaction = {chip, count, total: 0};
+      group.set(emoji, reaction);
+    }
+    reaction.total += 1;
+    reaction.count.textContent = fmt.format(reaction.total);
+    reaction.count.hidden = reaction.total === 1;
+    reaction.chip.setAttribute("aria-label", reactionLabels.get(emoji) + ": " + reaction.total + " reaction" + (reaction.total === 1 ? "" : "s"));
+  }
   function appendMessage(message) {
+    if ((!message.name || message.name === "Anonymous") && reactionLabels.has(message.message)) {
+      appendReaction(message.message);
+      return;
+    }
     const entry = document.createElement("article");
     entry.className = "guestbook-entry";
     const header = document.createElement("header");
@@ -108,27 +152,36 @@
     finally { more.disabled = false; }
   }
   more.addEventListener("click", () => loadMessages(true));
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
+  async function submitGuestbook(data, feedback, successText, resetForm = false) {
     if (posting || !token) return;
-    const values = new FormData(form);
     posting = true;
     updatePost();
-    bookStatus.textContent = "Posting…";
+    feedback.textContent = "Posting…";
     try {
-      await request("/messages", "POST", {name: values.get("name"), message: values.get("message"), website: values.get("website"), token});
-      form.reset();
-      bookStatus.textContent = "Thank you for signing!";
+      await request("/messages", "POST", {...data, token});
+      if (resetForm) form.reset();
+      feedback.textContent = successText;
       await loadMessages();
     } catch (error) {
-      bookStatus.textContent = error.message || "Unable to post. Please try again.";
+      feedback.textContent = error.message || "Unable to post. Please try again.";
     } finally {
       token = "";
       if (widget !== null) window.turnstile.reset(widget);
       posting = false;
       updatePost();
     }
+  }
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const values = new FormData(form);
+    submitGuestbook({name: values.get("name"), message: values.get("message"), website: values.get("website")}, bookStatus, "Thank you for signing!", true);
   });
+  for (const button of quickButtons) {
+    button.addEventListener("click", () => {
+      const values = new FormData(form);
+      submitGuestbook({name: "", message: button.dataset.guestbookReaction, website: values.get("website")}, quickStatus, "Reaction added!");
+    });
+  }
   if (!api) {
     status.textContent = "Like counts are not connected yet.";
     bookStatus.textContent = "Guestbook is not connected yet.";
@@ -147,9 +200,10 @@
       appearance: "interaction-only",
       size: form.clientWidth < 300 ? "compact" : "normal",
       theme: "auto",
-      callback: (verified) => { token = verified; updatePost(); },
+      callback: (verified) => { token = verified; updatePost(); if (quickStatus.textContent === "Complete verification below to react.") quickStatus.textContent = ""; },
+      "before-interactive-callback": () => { quickStatus.textContent = "Complete verification below to react."; },
       "expired-callback": () => { token = ""; updatePost(); },
-      "error-callback": () => { token = ""; updatePost(); bookStatus.textContent = "Verification unavailable. Please refresh."; }
+      "error-callback": () => { token = ""; updatePost(); bookStatus.textContent = "Verification unavailable. Please refresh."; quickStatus.textContent = bookStatus.textContent; }
     });
   };
   script.onerror = () => { bookStatus.textContent = "Verification unavailable. Please refresh."; };
