@@ -1,0 +1,12 @@
+name = "academic-homepage-engagement"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+SITE_ORIGIN = "https://microa.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "academic-homepage-engagement"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
