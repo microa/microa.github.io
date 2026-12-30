@@ -33,6 +33,8 @@ My research focuses on video understanding, vision-language models, and open-voc
 - *2025.09*: &nbsp;📝 Preprinted MVP on arXiv: [[paper]](https://arxiv.org/abs/2509.18388) [[code]](https://github.com/microa/MVP) <span class="engagement-like" data-like-id="news-2025-09-mvp"></span>
 
 
+<!-- engagement-sidebar-start -->
+
 # 📝 Latest Publications {#publications} 
 
 **2026**
