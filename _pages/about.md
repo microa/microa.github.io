@@ -140,5 +140,5 @@ More papers on <a href='https://scholar.google.com/citations?user=WsVak2gAAAAJ'>
   </div>
 </section>
 <p id="engagement-status" class="engagement-status" role="status" aria-live="polite"></p>
-<script defer src="{{ '/assets/js/engagement.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/engagement.js' | relative_url }}?v=2"></script>
 
