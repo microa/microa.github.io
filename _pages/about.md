@@ -114,12 +114,12 @@ More papers on <a href='https://scholar.google.com/citations?user=WsVak2gAAAAJ'>
 
 # 🏃‍♂️ Personal life
 - 🏃‍♂️ Completed two marathons (42.195 km)  
-<br><br>  
 
 <link rel="stylesheet" href="{{ '/assets/css/engagement.css' | relative_url }}">
 <section class="engagement-guestbook" id="guestbook" aria-labelledby="guestbook-title" data-api="{{ site.engagement_api_url | escape }}" data-turnstile-sitekey="{{ site.engagement_turnstile_site_key | escape }}">
-  <h2 id="guestbook-title">Guestbook</h2>
+  <h1 id="guestbook-title">📖 Guestbook</h1>
   <p class="engagement-intro">Thanks for visiting! Leave a note if you like.</p>
+  <div class="engagement-guestbook-grid">
   <form id="guestbook-form">
     <label for="guestbook-name">Name (optional)</label>
     <input id="guestbook-name" name="name" maxlength="48" autocomplete="off" placeholder="Anonymous">
@@ -131,8 +131,12 @@ More papers on <a href='https://scholar.google.com/citations?user=WsVak2gAAAAJ'>
     <small>Messages are public. Please do not include personal or sensitive information.</small>
     <p id="guestbook-status" role="status" aria-live="polite"></p>
   </form>
-  <div id="guestbook-messages" aria-live="polite"></div>
-  <button type="button" class="engagement-more" id="guestbook-more" hidden>Load older messages</button>
+  <div class="engagement-guestbook-entries" aria-labelledby="guestbook-entries-title">
+    <h2 id="guestbook-entries-title">Visitor messages</h2>
+    <div id="guestbook-messages" aria-live="polite"></div>
+    <button type="button" class="engagement-more" id="guestbook-more" hidden>Load older messages</button>
+  </div>
+  </div>
 </section>
 <p id="engagement-status" class="engagement-status" role="status" aria-live="polite"></p>
 <script defer src="{{ '/assets/js/engagement.js' | relative_url }}"></script>
