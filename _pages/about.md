@@ -114,10 +114,22 @@ More papers on <a href='https://scholar.google.com/citations?user=WsVak2gAAAAJ'>
 # 🏃‍♂️ Personal life
 - 🏃‍♂️ Completed two marathons (42.195 km)  
 
-<link rel="stylesheet" href="{{ '/assets/css/engagement.css' | relative_url }}?v=5">
+<link rel="stylesheet" href="{{ '/assets/css/engagement.css' | relative_url }}?v=6">
 <section class="engagement-guestbook" id="guestbook" aria-labelledby="guestbook-title" data-api="{{ site.engagement_api_url | escape }}" data-turnstile-sitekey="{{ site.engagement_turnstile_site_key | escape }}">
   <h1 id="guestbook-title">📖 Guestbook</h1>
   <p class="engagement-intro">Thanks for visiting! Leave a note if you like.</p>
+  <div class="guestbook-quick-reactions" aria-labelledby="guestbook-quick-title">
+    <strong id="guestbook-quick-title">Quick reaction</strong>
+    <div class="guestbook-reaction-buttons">
+      <button type="button" class="guestbook-reaction-button" data-guestbook-reaction="❤️" title="Love" aria-label="React: Love" disabled>❤️</button>
+      <button type="button" class="guestbook-reaction-button" data-guestbook-reaction="👍" title="Like" aria-label="React: Like" disabled>👍</button>
+      <button type="button" class="guestbook-reaction-button" data-guestbook-reaction="😂" title="Laugh" aria-label="React: Laugh" disabled>😂</button>
+      <button type="button" class="guestbook-reaction-button" data-guestbook-reaction="😊" title="Smile" aria-label="React: Smile" disabled>😊</button>
+      <button type="button" class="guestbook-reaction-button" data-guestbook-reaction="👏" title="Applause" aria-label="React: Applause" disabled>👏</button>
+      <button type="button" class="guestbook-reaction-button" data-guestbook-reaction="🎉" title="Celebrate" aria-label="React: Celebrate" disabled>🎉</button>
+    </div>
+    <p id="guestbook-reaction-status" role="status" aria-live="polite"></p>
+  </div>
   <div class="engagement-guestbook-grid">
   <div class="engagement-guestbook-entries" aria-labelledby="guestbook-entries-title">
     <h2 id="guestbook-entries-title">Visitor messages</h2>
@@ -139,5 +151,5 @@ More papers on <a href='https://scholar.google.com/citations?user=WsVak2gAAAAJ'>
   </div>
 </section>
 <p id="engagement-status" class="engagement-status" role="status" aria-live="polite"></p>
-<script defer src="{{ '/assets/js/engagement.js' | relative_url }}?v=2"></script>
+<script defer src="{{ '/assets/js/engagement.js' | relative_url }}?v=3"></script>
 
