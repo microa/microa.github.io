@@ -68,3 +68,38 @@ test("guestbook validation, verification, persistence, text, and pagination", as
   assert.equal(second.next_before,null);
   assert.equal((await worker.fetch(request("/messages?before=bad"),env)).status,400);
 });
+
+test("disagreement counts are independent, unique per browser, and reversible", async () => {
+  const env = {DB: database(), SITE_ORIGIN:origin};
+  const alice = "84fa4a0a-1234-4d01-a8e3-d7ba28629024";
+  const bob = "12f53111-8274-4d11-b247-fdd77fcd1043";
+  const charlie = "97b3307d-2f9f-45cd-844c-4c7a2fec38e4";
+  const item = "publication-moclip";
+  const toggle = async (visitor, active, id = item) => {
+    const response = await worker.fetch(request("/challenges/"+id, "POST", {visitor, active}), env);
+    assert.equal(response.status, 200);
+    return response.json();
+  };
+  const state = async visitor => (await (await worker.fetch(request("/challenges/status", "POST", {visitor}), env)).json());
+  assert.equal(Object.keys((await state(alice)).counts).length, 21);
+  assert.deepEqual(await toggle(alice, true), {count:1, active:true});
+  assert.deepEqual(await toggle(alice, true), {count:1, active:true});
+  assert.deepEqual(await toggle(bob, true), {count:2, active:true});
+  assert.deepEqual(await toggle(charlie, false), {count:2, active:false});
+  assert.deepEqual((await state(alice)).active, [item]);
+  assert.deepEqual((await state(charlie)).active, []);
+  assert.equal((await state(charlie)).counts[item], 2);
+  assert.deepEqual(await toggle(alice, false), {count:1, active:false});
+  assert.deepEqual(await toggle(alice, false), {count:1, active:false});
+  assert.deepEqual(await toggle(bob, false), {count:0, active:false});
+  assert.deepEqual((await state(alice)).active, []);
+  assert.equal((await worker.fetch(request("/challenges/"+item,"POST",{visitor:"invalid",active:true}),env)).status,400);
+  assert.equal((await worker.fetch(request("/challenges/"+item,"POST",{visitor:alice,active:"yes"}),env)).status,400);
+  assert.equal((await worker.fetch(request("/challenges/service-session-chair","POST",{visitor:alice,active:true}),env)).status,404);
+  assert.equal((await worker.fetch(request("/challenges/"+item,"POST",{visitor:alice,active:true},"https://other.example"),env)).status,403);
+  assert.equal((await worker.fetch(request("/likes/"+item,"POST",{}),env)).status,200);
+  assert.deepEqual(await toggle(alice,true),{count:1,active:true});
+  assert.equal((await (await worker.fetch(request("/likes"),env)).json()).counts[item],1);
+  assert.deepEqual(await toggle(alice,false),{count:0,active:false});
+  assert.equal((await (await worker.fetch(request("/likes"),env)).json()).counts[item],1);
+});
