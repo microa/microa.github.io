@@ -143,7 +143,10 @@
   script.async = true;
   script.onload = () => {
     widget = window.turnstile.render("#guestbook-challenge", {
-      sitekey, size: "flexible", theme: "auto",
+      sitekey,
+      appearance: "interaction-only",
+      size: form.clientWidth < 300 ? "compact" : "normal",
+      theme: "auto",
       callback: (verified) => { token = verified; updatePost(); },
       "expired-callback": () => { token = ""; updatePost(); },
       "error-callback": () => { token = ""; updatePost(); bookStatus.textContent = "Verification unavailable. Please refresh."; }
