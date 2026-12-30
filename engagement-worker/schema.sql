@@ -9,3 +9,9 @@ CREATE TABLE IF NOT EXISTS messages (
   message TEXT NOT NULL CHECK (length(message) BETWEEN 1 AND 500),
   created_at TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS challenges (
+  item_id TEXT NOT NULL,
+  visitor_hash TEXT NOT NULL CHECK (length(visitor_hash) = 64),
+  PRIMARY KEY (item_id, visitor_hash)
+);
