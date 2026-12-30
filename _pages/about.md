@@ -22,7 +22,7 @@ redirect_from:
 My research focuses on video understanding, vision-language models, and open-vocabulary detection, with an emphasis on reducing computation through compressed-domain motion and model compression. My earlier work explored tactile sensing, robotics, and embedded systems.
 
 # 🔥 News {#news}
-- *2026.10*: &nbsp;📝 MoCLIP has been accepted at The Visual Computer! [[paper]](https://link.springer.com/article/10.1007/s00371-026-04794-3) [[code]](https://github.com/microa/MoCLIP)
+- *2026.11*: &nbsp;📝 MoCLIP has been published in The Visual Computer! [[paper]](https://link.springer.com/article/10.1007/s00371-026-04794-3) [[code]](https://github.com/microa/MoCLIP)
 - *2026.09*: &nbsp;📝 Optimal Brain Connection, has been accepted at IEEE Transactions on Multimedia and is now available on: [[paper]](https://doi.org/10.1109/TMM.2026.3732964) 
 - *2026.07*: &nbsp;📝 EarthCamQA, has been accepted at iEMSs and is now available on: [[paper]](https://soumyabratadev.wordpress.com/wp-content/uploads/2026/07/huang2026earthcamqa.pdf) [[code]](https://github.com/microa/realtime-urban-visual-qa)
 - *2026.03*: &nbsp;📝 MoCrop, has been accepted at IEEE IJCNN. [[paper]](https://doi.org/10.1109/IJCNN69854.2026.11728465) [[code]](https://github.com/microa/MoCrop)
@@ -37,7 +37,7 @@ My research focuses on video understanding, vision-language models, and open-voc
 **2026**
 - **Training-Efficient Video Action Recognition Through Vision-Language Semantic Priors and Compressed-Domain Motion Fusion**  
   **B. Huang**, Z. Cui, W. Yao, Y. Li, and S. Dev  
-  The Visual Computer (accepted) · [[paper]](https://link.springer.com/article/10.1007/s00371-026-04794-3) [[code]](https://github.com/microa/MoCLIP)  
+  The Visual Computer, 42, 600 (2026) · [[paper]](https://link.springer.com/article/10.1007/s00371-026-04794-3) [[code]](https://github.com/microa/MoCLIP)  
 
 - **Optimal brain connection: Towards efficient structural pruning**  
   S. Chen, W. Ma, **B. Huang**, Q. Wang, G. Wang, W. Sun, L. Huang, D. John  

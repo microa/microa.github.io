@@ -90,8 +90,8 @@ Video recognition is a fundamental task in computer vision, but state-of-the-art
 ### 4. Training-Efficient Video Action Recognition Through Vision-Language Semantic Priors and Compressed-Domain Motion Fusion (MoCLIP)
 
 **Authors**: **Binhua Huang**, Z. Cui, Wendong Yao, Y. Li, Soumyabrata Dev  
-**Journal**: The Visual Computer, 2026 (accepted)  
-**Paper**: Coming soon  
+**Journal**: The Visual Computer, 42, 600 (2026)  
+**Paper**: [10.1007/s00371-026-04794-3](https://link.springer.com/article/10.1007/s00371-026-04794-3)  
 **Code**: [GitHub Repository (component preview)](https://github.com/microa/MoCLIP)
 
 **Summary**: MoCLIP combines frozen CLIP appearance representations from sparsely sampled RGB frames with compressed-domain motion features. A compact Cross-Modal Feature Integration (CMFI) head fuses the features, with optional parameter-free Probability Fusion across branches.
