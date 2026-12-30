@@ -7,6 +7,10 @@ layout: compress
   <head>
     {% include head.html %}
     {% include head/custom.html %}
+    {% if page.engagement_sidebar %}
+      <link rel="stylesheet" href="{{ '/assets/css/engagement.css' | relative_url }}?v=3">
+      <script defer src="{{ '/assets/js/engagement.js' | relative_url }}"></script>
+    {% endif %}
   </head>
 
   <body>
@@ -20,8 +24,16 @@ layout: compress
       <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
         {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
         <div class="page__inner-wrap">
-          <section class="page__content" itemprop="text">
-            {{ content }}
+          <section class="page__content{% if page.engagement_sidebar %} engagement-view{% endif %}" itemprop="text">
+            {% if page.engagement_sidebar %}
+              <div class="engagement-main-content">
+                {{ content }}
+                <p id="engagement-status" class="engagement-status" role="status" aria-live="polite"></p>
+              </div>
+              {% include engagement-guestbook.html %}
+            {% else %}
+              {{ content }}
+            {% endif %}
           </section>
         </div>
       </article>
