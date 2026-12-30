@@ -28,6 +28,7 @@ const ITEMS = new Set([
   "focus-model-compression",
   "focus-embodied-intelligence"
 ]);
+const CHALLENGE_ITEMS = new Set([...ITEMS].filter(id => /^(news|publication|project)-/.test(id)));
 const PAGE_SIZE = 15;
 const MAX_BODY_BYTES = 4096;
 
@@ -62,6 +63,13 @@ async function readJson(request) {
   let offset = 0;
   for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
   try { return JSON.parse(new TextDecoder().decode(bytes)); } catch { return null; }
+}
+async function visitorHash(visitor) {
+  // A random browser token permits undoing only that visitor's own disagreement.
+  // Store its SHA-256 digest, not a name, IP, or the token itself.
+  if (typeof visitor !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(visitor)) return null;
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(visitor));
+  return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("");
 }
 async function verifyTurnstile(token, env) {
   if (typeof token !== "string" || !token || token.length > 2048) return false;
@@ -98,6 +106,38 @@ export default {
           "INSERT INTO likes (item_id, count) VALUES (?, 1) ON CONFLICT(item_id) DO UPDATE SET count = count + 1 RETURNING count"
         ).bind(id).first();
         return json(origin, {count: result.count});
+      }
+      if (request.method === "POST" && url.pathname === "/challenges/status") {
+        const body = await readJson(request);
+        const hash = await visitorHash(body?.visitor);
+        if (!hash) return json(origin, {error:"Invalid visitor token."}, 400);
+        const {results} = await env.DB.prepare(
+          "SELECT item_id, COUNT(*) AS count, MAX(CASE WHEN visitor_hash = ? THEN 1 ELSE 0 END) AS active FROM challenges GROUP BY item_id"
+        ).bind(hash).all();
+        const counts = Object.fromEntries([...CHALLENGE_ITEMS].map(id => [id, 0]));
+        const active = [];
+        for (const row of results) {
+          if (!CHALLENGE_ITEMS.has(row.item_id)) continue;
+          counts[row.item_id] = row.count;
+          if (row.active) active.push(row.item_id);
+        }
+        return json(origin, {counts, active});
+      }
+      if (request.method === "POST" && url.pathname.startsWith("/challenges/")) {
+        const id = decodeURIComponent(url.pathname.slice("/challenges/".length));
+        if (!CHALLENGE_ITEMS.has(id)) return json(origin, {error:"Unknown item."}, 404);
+        const body = await readJson(request);
+        const hash = await visitorHash(body?.visitor);
+        if (!hash || typeof body.active !== "boolean") return json(origin, {error:"Invalid challenge."}, 400);
+        if (body.active) {
+          await env.DB.prepare("INSERT INTO challenges (item_id, visitor_hash) VALUES (?, ?) ON CONFLICT(item_id, visitor_hash) DO NOTHING RETURNING item_id").bind(id, hash).first();
+        } else {
+          await env.DB.prepare("DELETE FROM challenges WHERE item_id = ? AND visitor_hash = ? RETURNING item_id").bind(id, hash).first();
+        }
+        const result = await env.DB.prepare(
+          "SELECT COUNT(*) AS count, COALESCE(MAX(CASE WHEN visitor_hash = ? THEN 1 ELSE 0 END), 0) AS active FROM challenges WHERE item_id = ?"
+        ).bind(hash, id).first();
+        return json(origin, {count: result.count, active: Boolean(result.active)});
       }
       if (request.method === "GET" && url.pathname === "/messages") {
         const before = url.searchParams.get("before");
