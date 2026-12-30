@@ -11,6 +11,10 @@ description              : "CV, AI"
 repository               : "microa/microa.github.io"
 google_scholar_stats_use_cdn : true
 
+# Optional public engagement backend (set after deploying the Worker)
+engagement_api_url: ""
+engagement_turnstile_site_key: ""
+
 # google analytics
 google_analytics_id      :  # get google_analytics_id from https://analytics.google.com/analytics/
 
@@ -67,6 +71,7 @@ include:
 exclude:
   - docs
   - google_scholar_crawler
+  - engagement-worker
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache
@@ -161,3 +166,4 @@ compress_html:
   clippings: all
   ignore:
     envs: development
+
