@@ -120,7 +120,13 @@ More papers on <a href='https://scholar.google.com/citations?user=WsVak2gAAAAJ'>
   <h1 id="guestbook-title">📖 Guestbook</h1>
   <p class="engagement-intro">Thanks for visiting! Leave a note if you like.</p>
   <div class="engagement-guestbook-grid">
-  <form id="guestbook-form">
+  <div class="engagement-guestbook-entries" aria-labelledby="guestbook-entries-title">
+    <h2 id="guestbook-entries-title">Visitor messages</h2>
+    <div id="guestbook-messages" aria-live="polite"></div>
+    <button type="button" class="engagement-more" id="guestbook-more" hidden>Load older messages</button>
+  </div>
+  <form id="guestbook-form" aria-labelledby="guestbook-form-title">
+    <h2 id="guestbook-form-title">Leave a message</h2>
     <label for="guestbook-name">Name (optional)</label>
     <input id="guestbook-name" name="name" maxlength="48" autocomplete="off" placeholder="Anonymous">
     <label for="guestbook-message">Message</label>
@@ -131,11 +137,6 @@ More papers on <a href='https://scholar.google.com/citations?user=WsVak2gAAAAJ'>
     <small>Messages are public. Please do not include personal or sensitive information.</small>
     <p id="guestbook-status" role="status" aria-live="polite"></p>
   </form>
-  <div class="engagement-guestbook-entries" aria-labelledby="guestbook-entries-title">
-    <h2 id="guestbook-entries-title">Visitor messages</h2>
-    <div id="guestbook-messages" aria-live="polite"></div>
-    <button type="button" class="engagement-more" id="guestbook-more" hidden>Load older messages</button>
-  </div>
   </div>
 </section>
 <p id="engagement-status" class="engagement-status" role="status" aria-live="polite"></p>
