@@ -100,3 +100,52 @@
 .guestbook-entry time { opacity: .65; font-size: .72rem; }
 .guestbook-entry p { white-space: pre-wrap; margin: .3rem 0 0; }
 .engagement-empty { opacity: .75; margin: .75rem 0 0; }
+
+/* Quick reactions share compact wrapping rows, not full guestbook entries. */
+.guestbook-quick-reactions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+  margin: 0 0 1.15rem;
+}
+.guestbook-quick-reactions strong { font-size: .82rem; }
+.guestbook-reaction-buttons, .guestbook-reaction-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+}
+.guestbook-reaction-button, .guestbook-reaction-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .25rem;
+  border: 1px solid rgba(125, 140, 155, .35);
+  border-radius: 999px;
+  padding: .25rem .55rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1.35;
+}
+.guestbook-reaction-button {
+  cursor: pointer;
+  min-width: 2rem;
+  min-height: 2rem;
+}
+.guestbook-reaction-button:hover:not(:disabled),
+.guestbook-reaction-button:focus-visible {
+  border-color: #3180b3;
+  background: rgba(49, 128, 179, .1);
+}
+#guestbook-reaction-status { flex-basis: 100%; margin: 0; }
+.guestbook-reaction-row {
+  padding: .55rem 0;
+  border-top: 1px solid rgba(125, 140, 155, .28);
+}
+.guestbook-reaction-chip {
+  font-size: .85rem;
+  border-color: rgba(125, 140, 155, .2);
+}
+.guestbook-reaction-count { font-size: .72em; font-variant-numeric: tabular-nums; }
