@@ -3,6 +3,7 @@ permalink: /
 title: ""
 excerpt: ""
 author_profile: true
+engagement_sidebar: true
 redirect_from: 
   - /about/
   - /about.html
@@ -113,31 +114,4 @@ More papers on <a href='https://scholar.google.com/citations?user=WsVak2gAAAAJ'>
 - **Embodied Intelligence** ([Outputs](/robotics/)) · 2021 - 2023 <span class="engagement-like" data-like-id="focus-embodied-intelligence"></span>
 
 # 🏃‍♂️ Personal life
-- 🏃‍♂️ Completed two marathons (42.195 km)  
-
-<link rel="stylesheet" href="{{ '/assets/css/engagement.css' | relative_url }}?v=2">
-<section class="engagement-guestbook" id="guestbook" aria-labelledby="guestbook-title" data-api="{{ site.engagement_api_url | escape }}" data-turnstile-sitekey="{{ site.engagement_turnstile_site_key | escape }}">
-  <h1 id="guestbook-title">📖 Guestbook</h1>
-  <p class="engagement-intro">Thanks for visiting! Leave a note if you like.</p>
-  <div class="engagement-guestbook-grid">
-  <form id="guestbook-form">
-    <label for="guestbook-name">Name (optional)</label>
-    <input id="guestbook-name" name="name" maxlength="48" autocomplete="off" placeholder="Anonymous">
-    <label for="guestbook-message">Message</label>
-    <textarea id="guestbook-message" name="message" rows="3" maxlength="500" required placeholder="Say hello…"></textarea>
-    <div class="engagement-honeypot" aria-hidden="true"><label>Leave blank <input name="website" tabindex="-1" autocomplete="off"></label></div>
-    <div id="guestbook-challenge"></div>
-    <button class="engagement-post" type="submit" disabled>Post message</button>
-    <small>Messages are public. Please do not include personal or sensitive information.</small>
-    <p id="guestbook-status" role="status" aria-live="polite"></p>
-  </form>
-  <div class="engagement-guestbook-entries" aria-labelledby="guestbook-entries-title">
-    <h2 id="guestbook-entries-title">Visitor messages</h2>
-    <div id="guestbook-messages" aria-live="polite"></div>
-    <button type="button" class="engagement-more" id="guestbook-more" hidden>Load older messages</button>
-  </div>
-  </div>
-</section>
-<p id="engagement-status" class="engagement-status" role="status" aria-live="polite"></p>
-<script defer src="{{ '/assets/js/engagement.js' | relative_url }}"></script>
-
+- 🏃‍♂️ Completed two marathons (42.195 km)
