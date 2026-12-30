@@ -39,23 +39,27 @@
 }
 .engagement-guestbook-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  column-gap: 2.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 1.25rem;
   align-items: start;
 }
 .engagement-guestbook-entries {
   min-width: 0;
-  padding-left: 1.5rem;
-  border-left: 1px solid rgba(125, 140, 155, .28);
 }
-.engagement-guestbook-entries h2 {
+.engagement-guestbook-entries h2,
+.engagement-guestbook form h2 {
   margin: .55rem 0 .75rem;
   font-size: 1rem;
   border: none;
   padding: 0;
 }
 .engagement-guestbook .engagement-intro { margin: 0 0 1rem; opacity: .8; }
-.engagement-guestbook form { margin: 0; }
+.engagement-guestbook form {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(125, 140, 155, .28);
+}
+#guestbook-name { max-width: 24rem; }
 .engagement-guestbook label { display: block; font-size: .82rem; font-weight: 600; margin: .55rem 0 .25rem; }
 .engagement-guestbook input,
 .engagement-guestbook textarea {
@@ -96,39 +100,3 @@
 .guestbook-entry time { opacity: .65; font-size: .72rem; }
 .guestbook-entry p { white-space: pre-wrap; margin: .3rem 0 0; }
 .engagement-empty { opacity: .75; margin: .75rem 0 0; }
-@media (max-width: 800px) {
-  .engagement-guestbook-grid { grid-template-columns: minmax(0, 1fr); row-gap: 1.25rem; }
-  .engagement-guestbook-entries { padding: .8rem 0 0; border-left: 0; border-top: 1px solid rgba(125, 140, 155, .28); }
-}
-
-/* Homepage-only right rail: a normal part of the layout, not an overlay. */
-.engagement-main-content,
-.engagement-wide-content { min-width: 0; }
-@media (min-width: 1200px) {
-  .page__content.engagement-view {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(270px, 24vw, 340px);
-    column-gap: 1.5rem;
-    row-gap: .75rem;
-    align-items: start;
-  }
-  /* Keep the introduction and News at their original full width. */
-  .engagement-view > .engagement-wide-content { grid-column: 1 / -1; }
-  .engagement-wide-content + .engagement-main-content > h1:first-child { margin-top: 0; }
-  .engagement-view > .engagement-guestbook {
-    min-width: 0;
-    margin: 0;
-    padding-left: 1rem;
-    border-left: 1px solid rgba(125, 140, 155, .28);
-  }
-  .engagement-view > .engagement-guestbook h1 { margin-top: 0; }
-  .engagement-view .engagement-guestbook-grid {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 1.25rem;
-  }
-  .engagement-view .engagement-guestbook-entries {
-    padding: .8rem 0 0;
-    border-left: 0;
-    border-top: 1px solid rgba(125, 140, 155, .28);
-  }
-}
