@@ -1,4 +1,12 @@
 const ITEMS = new Set([
+  "news-2026-11-moclip",
+  "news-2026-09-optimal-brain-connection",
+  "news-2026-07-earthcamqa",
+  "news-2026-03-mocrop",
+  "news-2026-02-moclip-lite",
+  "news-2026-01-tinydrop",
+  "news-2025-10-mv-extractor",
+  "news-2025-09-mvp",
   "publication-moclip",
   "publication-optimal-brain-connection",
   "publication-earthcamqa",

@@ -30,8 +30,11 @@ const guest = (i) => ({name:"Visitor " + i, message:"hello " + i, token:"verifie
 test("public counters; unlimited repeated likes; atomic SQL; invalid item and origin rejected", async () => {
   const env = {DB: database(), SITE_ORIGIN:origin};
   const get = async () => (await (await worker.fetch(request("/likes"), env)).json()).counts;
-  assert.equal(Object.keys(await get()).length, 20);
+  assert.equal(Object.keys(await get()).length, 28);
   assert.equal((await get())["publication-moclip"], 0);
+  assert.equal((await get())["news-2026-11-moclip"], 0);
+  assert.equal((await worker.fetch(request("/likes/news-2026-11-moclip","POST",{}),env)).status,200);
+  assert.equal((await get())["news-2026-11-moclip"], 1);
   const responses = await Promise.all(Array.from({length:50}, () => worker.fetch(request("/likes/publication-moclip","POST",{}),env)));
   assert(responses.every(r => r.ok));
   assert.equal((await get())["publication-moclip"], 50);
