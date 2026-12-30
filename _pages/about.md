@@ -115,7 +115,7 @@ More papers on <a href='https://scholar.google.com/citations?user=WsVak2gAAAAJ'>
 # 🏃‍♂️ Personal life
 - 🏃‍♂️ Completed two marathons (42.195 km)  
 
-<link rel="stylesheet" href="{{ '/assets/css/engagement.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/engagement.css' | relative_url }}?v=2">
 <section class="engagement-guestbook" id="guestbook" aria-labelledby="guestbook-title" data-api="{{ site.engagement_api_url | escape }}" data-turnstile-sitekey="{{ site.engagement_turnstile_site_key | escape }}">
   <h1 id="guestbook-title">📖 Guestbook</h1>
   <p class="engagement-intro">Thanks for visiting! Leave a note if you like.</p>
