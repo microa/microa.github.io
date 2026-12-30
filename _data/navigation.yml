@@ -17,3 +17,6 @@ main:
 
   - title: "Personal life"
     url: "/#-Personal-life"
+
+  - title: "Guestbook"
+    url: "/#guestbook"
