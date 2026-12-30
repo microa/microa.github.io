@@ -22,14 +22,14 @@ redirect_from:
 My research focuses on video understanding, vision-language models, and open-vocabulary detection, with an emphasis on reducing computation through compressed-domain motion and model compression. My earlier work explored tactile sensing, robotics, and embedded systems.
 
 # 🔥 News {#news}
-- *2026.11*: &nbsp;📝 MoCLIP has been published in The Visual Computer! [[paper]](https://link.springer.com/article/10.1007/s00371-026-04794-3) [[code]](https://github.com/microa/MoCLIP)
-- *2026.09*: &nbsp;📝 Optimal Brain Connection, has been accepted at IEEE Transactions on Multimedia and is now available on: [[paper]](https://doi.org/10.1109/TMM.2026.3732964) 
-- *2026.07*: &nbsp;📝 EarthCamQA, has been accepted at iEMSs and is now available on: [[paper]](https://soumyabratadev.wordpress.com/wp-content/uploads/2026/07/huang2026earthcamqa.pdf) [[code]](https://github.com/microa/realtime-urban-visual-qa)
-- *2026.03*: &nbsp;📝 MoCrop, has been accepted at IEEE IJCNN. [[paper]](https://doi.org/10.1109/IJCNN69854.2026.11728465) [[code]](https://github.com/microa/MoCrop)
-- *2026.02*: &nbsp;📝 MoCLIP-Lite, has been accepted at IEEE CISP and is now available on IEEE Xplore: [[paper]](https://doi.org/10.1109/CISP-BMEI68103.2025.11259157) [[code]](https://github.com/microa/MoCLIP-Lite)
-- *2026.01*: &nbsp;📝 TinyDrop has been accepted at IEEE ICASSP! [[paper]](https://doi.org/10.1109/ICASSP55912.2026.11464424)
-- *2025.10*: &nbsp;🤝 Contributed MV-Only (high-speed mode) to mv-extractor. [[upstream]](https://github.com/LukasBommes/mv-extractor) [[my fork]](https://github.com/microa/hs-mv-extractor) [[PyPI]](https://pypi.org/project/motion-vector-extractor/)
-- *2025.09*: &nbsp;📝 Preprinted MVP on arXiv: [[paper]](https://arxiv.org/abs/2509.18388) [[code]](https://github.com/microa/MVP)
+- *2026.11*: &nbsp;📝 MoCLIP has been published in The Visual Computer! [[paper]](https://link.springer.com/article/10.1007/s00371-026-04794-3) [[code]](https://github.com/microa/MoCLIP) <span class="engagement-like" data-like-id="news-2026-11-moclip"></span>
+- *2026.09*: &nbsp;📝 Optimal Brain Connection, has been accepted at IEEE Transactions on Multimedia and is now available on: [[paper]](https://doi.org/10.1109/TMM.2026.3732964) <span class="engagement-like" data-like-id="news-2026-09-optimal-brain-connection"></span>
+- *2026.07*: &nbsp;📝 EarthCamQA, has been accepted at iEMSs and is now available on: [[paper]](https://soumyabratadev.wordpress.com/wp-content/uploads/2026/07/huang2026earthcamqa.pdf) [[code]](https://github.com/microa/realtime-urban-visual-qa) <span class="engagement-like" data-like-id="news-2026-07-earthcamqa"></span>
+- *2026.03*: &nbsp;📝 MoCrop, has been accepted at IEEE IJCNN. [[paper]](https://doi.org/10.1109/IJCNN69854.2026.11728465) [[code]](https://github.com/microa/MoCrop) <span class="engagement-like" data-like-id="news-2026-03-mocrop"></span>
+- *2026.02*: &nbsp;📝 MoCLIP-Lite, has been accepted at IEEE CISP and is now available on IEEE Xplore: [[paper]](https://doi.org/10.1109/CISP-BMEI68103.2025.11259157) [[code]](https://github.com/microa/MoCLIP-Lite) <span class="engagement-like" data-like-id="news-2026-02-moclip-lite"></span>
+- *2026.01*: &nbsp;📝 TinyDrop has been accepted at IEEE ICASSP! [[paper]](https://doi.org/10.1109/ICASSP55912.2026.11464424) <span class="engagement-like" data-like-id="news-2026-01-tinydrop"></span>
+- *2025.10*: &nbsp;🤝 Contributed MV-Only (high-speed mode) to mv-extractor. [[upstream]](https://github.com/LukasBommes/mv-extractor) [[my fork]](https://github.com/microa/hs-mv-extractor) [[PyPI]](https://pypi.org/project/motion-vector-extractor/) <span class="engagement-like" data-like-id="news-2025-10-mv-extractor"></span>
+- *2025.09*: &nbsp;📝 Preprinted MVP on arXiv: [[paper]](https://arxiv.org/abs/2509.18388) [[code]](https://github.com/microa/MVP) <span class="engagement-like" data-like-id="news-2025-09-mvp"></span>
 
 
 # 📝 Latest Publications {#publications} 
