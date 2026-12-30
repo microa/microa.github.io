@@ -1,0 +1,86 @@
+.engagement-like {
+  display: inline-flex;
+  vertical-align: middle;
+  margin: 0 .25em;
+}
+.engagement-like button {
+  display: inline-flex;
+  align-items: center;
+  gap: .28rem;
+  border: 1px solid #d5dce2;
+  border-radius: 999px;
+  padding: .16rem .52rem;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-size: .73rem;
+  line-height: 1.4;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.engagement-like button:hover:not(:disabled),
+.engagement-like button:focus-visible {
+  border-color: #3180b3;
+  background: rgba(49, 128, 179, .1);
+}
+.engagement-like button:disabled { opacity: .56; cursor: default; }
+.engagement-like button.is-pressed { transform: scale(1.09); }
+.engagement-like .like-count { font-variant-numeric: tabular-nums; min-width: 1ch; }
+.engagement-guestbook {
+  box-sizing: border-box;
+  clear: both;
+  margin: 2rem 0 1.75rem auto;
+  width: min(100%, 30rem);
+  border: 1px solid #d5dce2;
+  border-radius: 12px;
+  padding: 1.15rem;
+  background: transparent;
+  color: inherit;
+  font-size: .88rem;
+}
+.engagement-guestbook h2 { margin: 0 0 .4rem; border: 0; font-size: 1.35rem; }
+.engagement-guestbook .engagement-intro { margin: 0 0 1rem; opacity: .8; }
+.engagement-guestbook form { margin: 0; }
+.engagement-guestbook label { display: block; font-size: .82rem; font-weight: 600; margin: .55rem 0 .25rem; }
+.engagement-guestbook input,
+.engagement-guestbook textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 .55rem;
+  padding: .55rem .65rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid #d5dce2;
+  border-radius: 7px;
+}
+.engagement-guestbook textarea { resize: vertical; min-height: 5rem; }
+.engagement-guestbook button.engagement-post,
+.engagement-guestbook button.engagement-more {
+  border: 1px solid #3180b3;
+  border-radius: 7px;
+  font: inherit;
+  padding: .46rem .8rem;
+  cursor: pointer;
+}
+.engagement-post { color: white; background: #286f9c; margin-top: .5rem; }
+.engagement-more { color: inherit; background: transparent; margin-top: .7rem; }
+.engagement-guestbook button:disabled { opacity: .55; cursor: default; }
+.engagement-guestbook small { display: block; margin-top: .45rem; opacity: .75; line-height: 1.4; }
+.engagement-guestbook p[role="status"], .engagement-status { font-size: .8rem; margin: .55rem 0; }
+.engagement-status:empty, .engagement-guestbook p[role="status"]:empty { display: none; }
+.engagement-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+#guestbook-challenge { min-width: 0; max-width: 100%; }
+.guestbook-entry {
+  padding: .7rem 0;
+  border-top: 1px solid rgba(125, 140, 155, .28);
+  overflow-wrap: anywhere;
+}
+.guestbook-entry header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem; }
+.guestbook-entry time { opacity: .65; font-size: .72rem; }
+.guestbook-entry p { white-space: pre-wrap; margin: .3rem 0 0; }
+.engagement-empty { opacity: .75; margin: .75rem 0 0; }
+@media (max-width: 600px) {
+  .engagement-guestbook { width: 100%; max-width: none; margin: 1.5rem 0; padding: 1rem; }
+}
