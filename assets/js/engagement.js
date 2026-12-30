@@ -1,11 +1,10 @@
-/* Global counters: each click is a new vote. No cookies or per-visitor caps. */
+/* Public guestbook: verified text messages and compact emoji reactions. */
 (() => {
   "use strict";
   const book = document.getElementById("guestbook");
   if (!book) return;
   const api = book.dataset.api.replace(/\/+$/, "");
   const sitekey = book.dataset.turnstileSitekey;
-  const status = document.getElementById("engagement-status");
   const form = document.getElementById("guestbook-form");
   const post = form.querySelector('button[type="submit"]');
   const bookStatus = document.getElementById("guestbook-status");
@@ -15,7 +14,6 @@
   const quickButtons = [...book.querySelectorAll("[data-guestbook-reaction]")];
   const reactionLabels = new Map(quickButtons.map(button => [button.dataset.guestbookReaction, button.title]));
   const reactionGroups = new WeakMap();
-  const counters = new Map();
   let token = "", widget = null, nextBefore = null, posting = false;
   const fmt = new Intl.NumberFormat();
   const updatePost = () => {
@@ -32,56 +30,6 @@
     if (!response.ok) throw new Error(result.error || "Request failed.");
     return result;
   };
-  const render = (counter) => {
-    counter.label.textContent = counter.loaded ? fmt.format(counter.confirmed + counter.pending) : "–";
-  };
-  for (const host of document.querySelectorAll("[data-like-id]")) {
-    const id = host.dataset.likeId;
-    const button = document.createElement("button");
-    button.type = "button";
-    button.disabled = true;
-    button.title = "Give this item a like";
-    button.setAttribute("aria-label", "Like " + id.replace(/-/g, " "));
-    const icon = document.createElement("span");
-    icon.textContent = "👍";
-    icon.setAttribute("aria-hidden", "true");
-    const label = document.createElement("span");
-    label.className = "like-count";
-    label.textContent = "–";
-    button.append(icon, label);
-    host.append(button);
-    const counter = {button, label, confirmed: 0, pending: 0, loaded: false, chain: Promise.resolve()};
-    counters.set(id, counter);
-    button.addEventListener("click", () => {
-      counter.pending += 1;
-      render(counter);
-      button.classList.add("is-pressed");
-      window.setTimeout(() => button.classList.remove("is-pressed"), 120);
-      counter.chain = counter.chain.then(async () => {
-        try {
-          const result = await request("/likes/" + encodeURIComponent(id), "POST", {});
-          counter.confirmed = Math.max(counter.confirmed, result.count);
-          status.textContent = "";
-        } catch {
-          status.textContent = "A like could not be confirmed. Refresh the page to see the latest count.";
-        } finally {
-          counter.pending -= 1;
-          render(counter);
-        }
-      });
-    });
-  }
-  async function loadLikes() {
-    try {
-      const {counts} = await request("/likes");
-      for (const [id, counter] of counters) {
-        if (counter.pending === 0) counter.confirmed = counts[id] || 0;
-        counter.loaded = true;
-        counter.button.disabled = false;
-        render(counter);
-      }
-    } catch { status.textContent = "Like counts are temporarily unavailable."; }
-  }
   function appendReaction(emoji) {
     let row = list.lastElementChild;
     if (!row || !reactionGroups.has(row)) {
@@ -183,13 +131,10 @@
     });
   }
   if (!api) {
-    status.textContent = "Like counts are not connected yet.";
     bookStatus.textContent = "Guestbook is not connected yet.";
     return;
   }
-  loadLikes();
   loadMessages();
-  window.addEventListener("focus", loadLikes);
   if (!sitekey) { bookStatus.textContent = "Posting is temporarily unavailable."; return; }
   const script = document.createElement("script");
   script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
