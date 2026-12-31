@@ -114,7 +114,7 @@ More papers on <a href='https://scholar.google.com/citations?user=WsVak2gAAAAJ'>
 # 🏃‍♂️ Personal life
 - 🏃‍♂️ Completed two marathons (42.195 km)  
 
-<link rel="stylesheet" href="{{ '/assets/css/engagement.css' | relative_url }}?v=6">
+<link rel="stylesheet" href="{{ '/assets/css/engagement.css' | relative_url }}?v=7">
 <section class="engagement-guestbook" id="guestbook" aria-labelledby="guestbook-title" data-api="{{ site.engagement_api_url | escape }}" data-turnstile-sitekey="{{ site.engagement_turnstile_site_key | escape }}">
   <h1 id="guestbook-title">📖 Guestbook</h1>
   <p class="engagement-intro">Thanks for visiting! Leave a note if you like.</p>
@@ -127,10 +127,14 @@ More papers on <a href='https://scholar.google.com/citations?user=WsVak2gAAAAJ'>
       <button type="button" class="guestbook-reaction-button" data-guestbook-reaction="😊" title="Smile" aria-label="React: Smile" disabled>😊</button>
       <button type="button" class="guestbook-reaction-button" data-guestbook-reaction="👏" title="Applause" aria-label="React: Applause" disabled>👏</button>
       <button type="button" class="guestbook-reaction-button" data-guestbook-reaction="🎉" title="Celebrate" aria-label="React: Celebrate" disabled>🎉</button>
-      <button type="button" class="guestbook-reaction-button" data-guestbook-reaction="👎" title="Disagree" aria-label="React: Disagree" disabled>👎</button>
+      <button type="button" class="guestbook-reaction-button" data-guestbook-reaction="👻" title="Ghost" aria-label="React: Ghost" disabled>👻</button>
       <button type="button" class="guestbook-reaction-button" data-guestbook-reaction="💩" title="Poop" aria-label="React: Poop" disabled>💩</button>
     </div>
     <p id="guestbook-reaction-status" role="status" aria-live="polite"></p>
+  </div>
+  <div class="guestbook-reaction-ranking" id="guestbook-reaction-ranking" hidden>
+    <strong>Popular reactions</strong>
+    <div class="guestbook-reaction-rank" id="guestbook-reaction-rank" role="group" aria-label="Reactions ranked by total clicks" aria-live="polite"></div>
   </div>
   <div class="engagement-guestbook-grid">
   <div class="engagement-guestbook-entries" aria-labelledby="guestbook-entries-title">
@@ -152,5 +156,5 @@ More papers on <a href='https://scholar.google.com/citations?user=WsVak2gAAAAJ'>
   </form>
   </div>
 </section>
-<script defer src="{{ '/assets/js/engagement.js' | relative_url }}?v=4"></script>
+<script defer src="{{ '/assets/js/engagement.js' | relative_url }}?v=5"></script>
 
