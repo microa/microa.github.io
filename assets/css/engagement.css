@@ -149,3 +149,16 @@
   border-color: rgba(125, 140, 155, .2);
 }
 .guestbook-reaction-count { font-size: .72em; font-variant-numeric: tabular-nums; }
+
+/* Site-wide emoji totals are ranked separately from chronological text messages. */
+.guestbook-reaction-ranking, .guestbook-reaction-rank {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+}
+.guestbook-reaction-ranking {
+  margin: 0 0 1.15rem;
+}
+.guestbook-reaction-ranking strong { font-size: .82rem; }
+.guestbook-reaction-ranking[hidden] { display: none; }
