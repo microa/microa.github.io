@@ -68,3 +68,26 @@ test("guestbook validation, verification, persistence, text, and pagination", as
   assert.equal(second.next_before,null);
   assert.equal((await worker.fetch(request("/messages?before=bad"),env)).status,400);
 });
+
+test("global emoji ranking is independent of text pagination and preserves legacy entries", async (t) => {
+  t.mock.method(globalThis,"fetch",async () => new Response(JSON.stringify({success:true, hostname:"microa.github.io"})));
+  const env = {DB:database(), SITE_ORIGIN:origin, TURNSTILE_SECRET_KEY:"test-secret"};
+  const submit = (body) => worker.fetch(request("/messages","POST",{token:"verified",...body}),env);
+  for (let i=0;i<16;i++) assert.equal((await submit({name:"Guest",message:"note "+i})).status,201);
+  for (let i=0;i<20;i++) assert.equal((await submit({message:"👻"})).status,201);
+  for (let i=0;i<12;i++) assert.equal((await submit({message:"❤️"})).status,201);
+  assert.equal((await submit({message:"💩"})).status,201);
+  assert.equal((await submit({message:"👎"})).status,201);
+  assert.equal((await submit({name:"Named guest",message:"👻"})).status,201);
+  const first = await (await worker.fetch(request("/messages?kind=text"),env)).json();
+  assert.deepEqual(first.reactions,[{emoji:"👻",count:20},{emoji:"❤️",count:12},{emoji:"💩",count:1}]);
+  assert.equal(first.messages.length,15);
+  assert.equal(first.messages[0].name,"Named guest");
+  assert(first.messages.every(m=>m.name!=="Anonymous"));
+  const second=await (await worker.fetch(request("/messages?kind=text&before="+first.next_before),env)).json();
+  assert.equal(second.messages.length,2);
+  assert.equal(second.next_before,null);
+  assert.equal(second.reactions,undefined);
+  const legacy=await (await worker.fetch(request("/messages"),env)).json();
+  assert(legacy.messages.some(m=>m.name==="Anonymous" && m.message==="👎"));
+});

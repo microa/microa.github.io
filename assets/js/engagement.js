@@ -13,7 +13,9 @@
   const quickStatus = document.getElementById("guestbook-reaction-status");
   const quickButtons = [...book.querySelectorAll("[data-guestbook-reaction]")];
   const reactionLabels = new Map(quickButtons.map(button => [button.dataset.guestbookReaction, button.title]));
-  const reactionGroups = new WeakMap();
+  const rankSection = document.getElementById("guestbook-reaction-ranking");
+  const rankList = document.getElementById("guestbook-reaction-rank");
+  const reactionOrder = [...reactionLabels.keys()];
   let token = "", widget = null, nextBefore = null, posting = false;
   const fmt = new Intl.NumberFormat();
   const updatePost = () => {
@@ -30,43 +32,28 @@
     if (!response.ok) throw new Error(result.error || "Request failed.");
     return result;
   };
-  function appendReaction(emoji) {
-    let row = list.lastElementChild;
-    if (!row || !reactionGroups.has(row)) {
-      row = document.createElement("div");
-      row.className = "guestbook-reaction-row";
-      row.setAttribute("role", "group");
-      row.setAttribute("aria-label", "Visitor emoji reactions");
-      reactionGroups.set(row, new Map());
-      list.append(row);
-    }
-    const group = reactionGroups.get(row);
-    let reaction = group.get(emoji);
-    if (!reaction) {
+  function renderReactions(reactions) {
+    const ranked = reactions.filter(({emoji, count}) => reactionLabels.has(emoji) && Number.isSafeInteger(count) && count > 0)
+      .sort((a, b) => b.count - a.count || reactionOrder.indexOf(a.emoji) - reactionOrder.indexOf(b.emoji));
+    rankList.replaceChildren();
+    for (const {emoji, count} of ranked) {
       const chip = document.createElement("span");
       chip.className = "guestbook-reaction-chip";
       chip.setAttribute("role", "img");
+      chip.setAttribute("aria-label", reactionLabels.get(emoji) + ": " + count + " reaction" + (count === 1 ? "" : "s"));
       const icon = document.createElement("span");
       icon.textContent = emoji;
       icon.setAttribute("aria-hidden", "true");
-      const count = document.createElement("span");
-      count.className = "guestbook-reaction-count";
-      count.setAttribute("aria-hidden", "true");
-      chip.append(icon, count);
-      row.append(chip);
-      reaction = {chip, count, total: 0};
-      group.set(emoji, reaction);
+      const total = document.createElement("span");
+      total.className = "guestbook-reaction-count";
+      total.textContent = fmt.format(count);
+      total.setAttribute("aria-hidden", "true");
+      chip.append(icon, total);
+      rankList.append(chip);
     }
-    reaction.total += 1;
-    reaction.count.textContent = fmt.format(reaction.total);
-    reaction.count.hidden = reaction.total === 1;
-    reaction.chip.setAttribute("aria-label", reactionLabels.get(emoji) + ": " + reaction.total + " reaction" + (reaction.total === 1 ? "" : "s"));
+    rankSection.hidden = ranked.length === 0;
   }
   function appendMessage(message) {
-    if ((!message.name || message.name === "Anonymous") && reactionLabels.has(message.message)) {
-      appendReaction(message.message);
-      return;
-    }
     const entry = document.createElement("article");
     entry.className = "guestbook-entry";
     const header = document.createElement("header");
@@ -84,9 +71,12 @@
   async function loadMessages(older = false) {
     more.disabled = true;
     try {
-      const params = older && nextBefore ? "?before=" + encodeURIComponent(nextBefore) : "";
+      const params = "?kind=text" + (older && nextBefore ? "&before=" + encodeURIComponent(nextBefore) : "");
       const result = await request("/messages" + params);
-      if (!older) list.replaceChildren();
+      if (!older) {
+        list.replaceChildren();
+        if (Array.isArray(result.reactions)) renderReactions(result.reactions);
+      }
       for (const message of result.messages) appendMessage(message);
       if (!older && result.messages.length === 0) {
         const empty = document.createElement("p");

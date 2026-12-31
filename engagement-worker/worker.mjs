@@ -28,6 +28,10 @@ const ITEMS = new Set([
   "focus-model-compression",
   "focus-embodied-intelligence"
 ]);
+// Legacy downvotes remain stored, but are no longer displayed as quick reactions.
+const REACTIONS = ["❤️", "👍", "😂", "😊", "👏", "🎉", "👻", "💩"];
+const ALL_REACTIONS = [...REACTIONS, "👎"];
+const reactionPlaceholders = values => values.map(() => "?").join(", ");
 const PAGE_SIZE = 15;
 const MAX_BODY_BYTES = 4096;
 
@@ -104,12 +108,25 @@ export default {
         if (before !== null && (!/^\d+$/.test(before) || !Number.isSafeInteger(Number(before)))) {
           return json(origin, {error:"Invalid cursor."}, 400);
         }
-        const stmt = before === null
-          ? env.DB.prepare("SELECT id, name, message, created_at FROM messages ORDER BY id DESC LIMIT ?").bind(PAGE_SIZE + 1)
-          : env.DB.prepare("SELECT id, name, message, created_at FROM messages WHERE id < ? ORDER BY id DESC LIMIT ?").bind(Number(before), PAGE_SIZE + 1);
+        const textOnly = url.searchParams.get("kind") === "text";
+        const conditions = [], args = [];
+        if (before !== null) { conditions.push("id < ?"); args.push(Number(before)); }
+        if (textOnly) {
+          conditions.push("NOT (name = ? AND message IN (" + reactionPlaceholders(ALL_REACTIONS) + "))");
+          args.push("Anonymous", ...ALL_REACTIONS);
+        }
+        const where = conditions.length ? " WHERE " + conditions.join(" AND ") : "";
+        const stmt = env.DB.prepare("SELECT id, name, message, created_at FROM messages" + where + " ORDER BY id DESC LIMIT ?").bind(...args, PAGE_SIZE + 1);
         const {results} = await stmt.all();
         const messages = results.slice(0, PAGE_SIZE);
-        return json(origin, {messages, next_before:results.length > PAGE_SIZE ? messages.at(-1).id : null});
+        const result = {messages, next_before:results.length > PAGE_SIZE ? messages.at(-1).id : null};
+        if (textOnly && before === null) {
+          const {results: ranked} = await env.DB.prepare(
+            "SELECT message AS emoji, COUNT(*) AS count FROM messages WHERE name = ? AND message IN (" + reactionPlaceholders(REACTIONS) + ") GROUP BY message ORDER BY count DESC"
+          ).bind("Anonymous", ...REACTIONS).all();
+          result.reactions = ranked;
+        }
+        return json(origin, result);
       }
       if (request.method === "POST" && url.pathname === "/messages") {
         const body = await readJson(request);
