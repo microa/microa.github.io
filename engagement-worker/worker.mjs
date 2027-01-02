@@ -67,19 +67,6 @@ async function readJson(request) {
   for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
   try { return JSON.parse(new TextDecoder().decode(bytes)); } catch { return null; }
 }
-async function verifyTurnstile(token, env) {
-  if (typeof token !== "string" || !token || token.length > 2048) return false;
-  if (!env.TURNSTILE_SECRET_KEY) return false;
-  const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-    method: "POST",
-    headers: {"Content-Type": "application/x-www-form-urlencoded"},
-    body: new URLSearchParams({secret:env.TURNSTILE_SECRET_KEY,response:token})
-  });
-  if (!response.ok) return false;
-  const result = await response.json();
-  return result.success && result.hostname === new URL(env.SITE_ORIGIN).hostname;
-}
-
 export default {
   async fetch(request, env) {
     const origin = env.SITE_ORIGIN;
@@ -136,10 +123,9 @@ export default {
         }
         const name = (body.name || "").trim();
         const message = body.message.trim();
-        if (!message || message.length > 500 || name.length > 48 || body.website) {
+        if (!message || message.length > 500 || name.length > 48) {
           return json(origin, {error:"Use up to 48 characters for your name and 500 for your message."}, 400);
         }
-        if (!(await verifyTurnstile(body.token, env))) return json(origin, {error:"Please complete the verification and try again."}, 403);
         const row = await env.DB.prepare(
           "INSERT INTO messages (name, message, created_at) VALUES (?, ?, ?) RETURNING id, name, message, created_at"
         ).bind(name || "Anonymous", message, new Date().toISOString()).first();
