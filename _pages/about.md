@@ -114,8 +114,8 @@ More papers on <a href='https://scholar.google.com/citations?user=WsVak2gAAAAJ'>
 # 🏃‍♂️ Personal life
 - 🏃‍♂️ Completed two marathons (42.195 km)  
 
-<link rel="stylesheet" href="{{ '/assets/css/engagement.css' | relative_url }}?v=7">
-<section class="engagement-guestbook" id="guestbook" aria-labelledby="guestbook-title" data-api="{{ site.engagement_api_url | escape }}" data-turnstile-sitekey="{{ site.engagement_turnstile_site_key | escape }}">
+<link rel="stylesheet" href="{{ '/assets/css/engagement.css' | relative_url }}?v=8">
+<section class="engagement-guestbook" id="guestbook" aria-labelledby="guestbook-title" data-api="{{ site.engagement_api_url | escape }}">
   <h1 id="guestbook-title">📖 Guestbook</h1>
   <p class="engagement-intro">Thanks for visiting! Leave a note if you like.</p>
   <div class="guestbook-quick-reactions" aria-labelledby="guestbook-quick-title">
@@ -148,13 +148,11 @@ More papers on <a href='https://scholar.google.com/citations?user=WsVak2gAAAAJ'>
     <input id="guestbook-name" name="name" maxlength="48" autocomplete="off" placeholder="Anonymous">
     <label for="guestbook-message">Message</label>
     <textarea id="guestbook-message" name="message" rows="3" maxlength="500" required placeholder="Say hello…"></textarea>
-    <div class="engagement-honeypot" aria-hidden="true"><label>Leave blank <input name="website" tabindex="-1" autocomplete="off"></label></div>
-    <div id="guestbook-challenge"></div>
     <button class="engagement-post" type="submit" disabled>Post message</button>
     <small>Messages are public. Please do not include personal or sensitive information.</small>
     <p id="guestbook-status" role="status" aria-live="polite"></p>
   </form>
   </div>
 </section>
-<script defer src="{{ '/assets/js/engagement.js' | relative_url }}?v=5"></script>
+<script defer src="{{ '/assets/js/engagement.js' | relative_url }}?v=6"></script>
 

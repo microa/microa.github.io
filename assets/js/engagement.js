@@ -1,10 +1,9 @@
-/* Public guestbook: verified text messages and compact emoji reactions. */
+/* Public guestbook: text messages and compact emoji reactions. */
 (() => {
   "use strict";
   const book = document.getElementById("guestbook");
   if (!book) return;
   const api = book.dataset.api.replace(/\/+$/, "");
-  const sitekey = book.dataset.turnstileSitekey;
   const form = document.getElementById("guestbook-form");
   const post = form.querySelector('button[type="submit"]');
   const bookStatus = document.getElementById("guestbook-status");
@@ -16,10 +15,10 @@
   const rankSection = document.getElementById("guestbook-reaction-ranking");
   const rankList = document.getElementById("guestbook-reaction-rank");
   const reactionOrder = [...reactionLabels.keys()];
-  let token = "", widget = null, nextBefore = null, posting = false;
+  let nextBefore = null, posting = false;
   const fmt = new Intl.NumberFormat();
   const updatePost = () => {
-    const disabled = !api || !token || posting;
+    const disabled = !api || posting;
     post.disabled = disabled;
     for (const button of quickButtons) button.disabled = disabled;
   };
@@ -91,20 +90,18 @@
   }
   more.addEventListener("click", () => loadMessages(true));
   async function submitGuestbook(data, feedback, successText, resetForm = false) {
-    if (posting || !token) return;
+    if (posting || !api) return;
     posting = true;
     updatePost();
     feedback.textContent = "Posting…";
     try {
-      await request("/messages", "POST", {...data, token});
+      await request("/messages", "POST", data);
       if (resetForm) form.reset();
       feedback.textContent = successText;
       await loadMessages();
     } catch (error) {
       feedback.textContent = error.message || "Unable to post. Please try again.";
     } finally {
-      token = "";
-      if (widget !== null) window.turnstile.reset(widget);
       posting = false;
       updatePost();
     }
@@ -112,12 +109,11 @@
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const values = new FormData(form);
-    submitGuestbook({name: values.get("name"), message: values.get("message"), website: values.get("website")}, bookStatus, "Thank you for signing!", true);
+    submitGuestbook({name: values.get("name"), message: values.get("message")}, bookStatus, "Thank you for signing!", true);
   });
   for (const button of quickButtons) {
     button.addEventListener("click", () => {
-      const values = new FormData(form);
-      submitGuestbook({name: "", message: button.dataset.guestbookReaction, website: values.get("website")}, quickStatus, "Reaction added!");
+      submitGuestbook({name: "", message: button.dataset.guestbookReaction}, quickStatus, "Reaction added!");
     });
   }
   if (!api) {
@@ -125,22 +121,5 @@
     return;
   }
   loadMessages();
-  if (!sitekey) { bookStatus.textContent = "Posting is temporarily unavailable."; return; }
-  const script = document.createElement("script");
-  script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-  script.async = true;
-  script.onload = () => {
-    widget = window.turnstile.render("#guestbook-challenge", {
-      sitekey,
-      appearance: "interaction-only",
-      size: form.clientWidth < 300 ? "compact" : "normal",
-      theme: "auto",
-      callback: (verified) => { token = verified; updatePost(); if (quickStatus.textContent === "Complete verification below to react.") quickStatus.textContent = ""; },
-      "before-interactive-callback": () => { quickStatus.textContent = "Complete verification below to react."; },
-      "expired-callback": () => { token = ""; updatePost(); },
-      "error-callback": () => { token = ""; updatePost(); bookStatus.textContent = "Verification unavailable. Please refresh."; quickStatus.textContent = bookStatus.textContent; }
-    });
-  };
-  script.onerror = () => { bookStatus.textContent = "Verification unavailable. Please refresh."; };
-  document.head.append(script);
+  updatePost();
 })();

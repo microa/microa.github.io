@@ -13,7 +13,6 @@ google_scholar_stats_use_cdn : true
 
 # Optional public engagement backend (set after deploying the Worker)
 engagement_api_url: "https://academic-homepage-engagement.bhua-huang.workers.dev"
-engagement_turnstile_site_key: "0x4AAAAAAHJreUlSzBYdkGmM"
 
 # google analytics
 google_analytics_id      :  # get google_analytics_id from https://analytics.google.com/analytics/

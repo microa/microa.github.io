@@ -26,7 +26,7 @@ const request = (path, method = "GET", data, from = origin) => new Request("http
   method, headers:{"Origin":from, ...(data === undefined ? {} : {"Content-Type":"application/json"})},
   ...(data === undefined ? {} : {body:JSON.stringify(data)})
 });
-const guest = (i) => ({name:"Visitor " + i, message:"hello " + i, token:"verified"});
+const guest = (i) => ({name:"Visitor " + i, message:"hello " + i});
 test("public counters; unlimited repeated likes; atomic SQL; invalid item and origin rejected", async () => {
   const env = {DB: database(), SITE_ORIGIN:origin};
   const get = async () => (await (await worker.fetch(request("/likes"), env)).json()).counts;
@@ -43,21 +43,15 @@ test("public counters; unlimited repeated likes; atomic SQL; invalid item and or
   assert.equal((await worker.fetch(request("/likes/publication-moclip","POST",{},"https://other.example"),env)).status,403);
   assert.equal((await get())["publication-moclip"],50);
 });
-test("guestbook validation, verification, persistence, text, and pagination", async (t) => {
-  t.mock.method(globalThis,"fetch",async (url, opts) => new Response(JSON.stringify({
-    success: new URLSearchParams(opts.body).get("response") === "verified",
-    hostname:"microa.github.io"
-  })));
-  const env = {DB:database(), SITE_ORIGIN:origin, TURNSTILE_SECRET_KEY:"test-secret"};
+test("guestbook validation, CAPTCHA-free persistence, text, and pagination", async () => {
+  const env = {DB:database(), SITE_ORIGIN:origin};
   const submit = (body) => worker.fetch(request("/messages","POST",body),env);
-  assert.equal((await submit({message:"",token:"verified"})).status,400);
-  assert.equal((await submit({message:"a".repeat(501),token:"verified"})).status,400);
-  assert.equal((await submit({message:"hello",token:"invalid"})).status,403);
-  assert.equal((await submit({message:"hello",token:"verified",website:"bot"})).status,400);
-  assert.equal((await submit({message:"hello",token:"verified",name:"a".repeat(49)})).status,400);
-  assert.equal((await worker.fetch(request("/messages","POST",guest(0)),{DB:env.DB,SITE_ORIGIN:origin})).status,403);
+  assert.equal((await submit({message:""})).status,400);
+  assert.equal((await submit({message:"a".repeat(501)})).status,400);
+  assert.equal((await submit({message:"hello",name:"a".repeat(49)})).status,400);
+  assert.equal((await worker.fetch(request("/messages","POST",guest(0),"https://other.example"),env)).status,403);
   for(let i=1;i<=16;i++) assert.equal((await submit(guest(i))).status,201);
-  const stored = await submit({message:"<img src=x onerror=alert(1)>",token:"verified"});
+  const stored = await submit({message:"<img src=x onerror=alert(1)>"});
   assert.equal(stored.status,201);
   assert.equal((await stored.json()).message.name,"Anonymous");
   const first = await (await worker.fetch(request("/messages"),env)).json();
@@ -69,10 +63,9 @@ test("guestbook validation, verification, persistence, text, and pagination", as
   assert.equal((await worker.fetch(request("/messages?before=bad"),env)).status,400);
 });
 
-test("global emoji ranking is independent of text pagination and preserves legacy entries", async (t) => {
-  t.mock.method(globalThis,"fetch",async () => new Response(JSON.stringify({success:true, hostname:"microa.github.io"})));
-  const env = {DB:database(), SITE_ORIGIN:origin, TURNSTILE_SECRET_KEY:"test-secret"};
-  const submit = (body) => worker.fetch(request("/messages","POST",{token:"verified",...body}),env);
+test("global emoji ranking is independent of text pagination and preserves legacy entries", async () => {
+  const env = {DB:database(), SITE_ORIGIN:origin};
+  const submit = (body) => worker.fetch(request("/messages","POST",body),env);
   for (let i=0;i<16;i++) assert.equal((await submit({name:"Guest",message:"note "+i})).status,201);
   for (let i=0;i<20;i++) assert.equal((await submit({message:"👻"})).status,201);
   for (let i=0;i<12;i++) assert.equal((await submit({message:"❤️"})).status,201);
