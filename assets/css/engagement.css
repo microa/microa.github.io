@@ -89,8 +89,6 @@
 .engagement-guestbook small { display: block; margin-top: .45rem; opacity: .75; line-height: 1.4; }
 .engagement-guestbook p[role="status"], .engagement-status { font-size: .8rem; margin: .55rem 0; }
 .engagement-status:empty, .engagement-guestbook p[role="status"]:empty { display: none; }
-.engagement-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-#guestbook-challenge { min-width: 0; max-width: 100%; }
 .guestbook-entry {
   padding: .7rem 0;
   border-top: 1px solid rgba(125, 140, 155, .28);
